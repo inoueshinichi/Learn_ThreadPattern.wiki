@@ -31,6 +31,11 @@ CMutex mutex(
 ### CCriticalSectionクラス
 ```
 CCriticalSection criticalSection; // 引数なし. CMutex x CSingleLockのような使い方
+CSingleLock locker(&criticalSecction);
+
+~~~
+
+locker.Unlock();
 ```
 
 ### CEventクラス
