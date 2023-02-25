@@ -4,12 +4,12 @@
 ### MFCの同期処理
 | 機能(クラス) | 内容 |
 | :-- | :-- |
-| CSemaphoreクラス | セマフォ |
-| CMutex | ミューテックス |
-| CCriticalSection | クリティカルセクション |
-| CEvent | イベント |
-| CSingleLock | 一つのリソースへのアクセスを制御する |
-| CMultiLock | 複数のリソースへのアクセスを制御する |
+| CSemaphoreクラス | OSの排他領域であるセマフォを使った排他制御. |
+| CMutex | アクセス制限1つバージョンのセマフォ. |
+| CCriticalSection | 同一プロセス内のスレッド間の同期ならばミューテックスより実行処理が速い. |
+| CEvent | 他のプロセスへの通知. 他の同期方法と異なりOSの排他領域を使用せずに直接スレッド同士で通知し合う. |
+| CSingleLock | 一つのリソースへのアクセスを制御する. |
+| CMultiLock | 複数のリソースへのアクセスを制御する. |
 
 ### CSemaphoreクラス
 ```
@@ -19,3 +19,23 @@ CSemaphore インスタンス名(
                 LPCTSTR セマフォの名前 = NULL,
                 LPSECURITY_ATTRIBUTES セマフォのセキュリティ属性 = NULL);
 ```
+
+### CMutexクラス
+```
+CMutex インスタンス名(
+             BOOL 生成時にロック状態にするか = FALSE,
+             LPCTSTR ミューテックスの名前 = NULL,
+             LPSECURITY_ATTRIBUTES ミューテックスのセキュリティ属性 = NULL);
+```
+
+### CCriticalSectionクラス
+```
+CCriticalSection インスタンス名;
+```
+
+### CEventクラス
+```
+CEvent インスタンス名;
+BOOL 処理結果 = インスタンス名.SetEvent();
+```
+イベントの発生を待つにはCSingleLockなどのアクセス制御クラスを利用するか, WaitForSingleObject[Ex], WaitForMultiObjects[Ex], WaitMsgForSingleObject, WaitMsgForMultiObjectsなどの待機関数を使用する. 
