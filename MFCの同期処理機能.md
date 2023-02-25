@@ -13,7 +13,7 @@
 
 ### CSemaphoreクラス
 ```
-CSemaphore インスタンス名(
+CSemaphore semaphore(
                 Long セマフォの初期値カウント = 1,
                 Long セマフォの最大使用カウント = 1,
                 LPCTSTR セマフォの名前 = NULL,
@@ -22,7 +22,7 @@ CSemaphore インスタンス名(
 
 ### CMutexクラス
 ```
-CMutex インスタンス名(
+CMutex mutex(
              BOOL 生成時にロック状態にするか = FALSE,
              LPCTSTR ミューテックスの名前 = NULL,
              LPSECURITY_ATTRIBUTES ミューテックスのセキュリティ属性 = NULL);
@@ -30,12 +30,24 @@ CMutex インスタンス名(
 
 ### CCriticalSectionクラス
 ```
-CCriticalSection インスタンス名;
+CCriticalSection criticalSection;
 ```
 
 ### CEventクラス
 ```
-CEvent インスタンス名;
-BOOL 処理結果 = インスタンス名.SetEvent();
+CEvent event;
+BOOL 処理結果 = event.SetEvent();
+
+CSingleLock locker(&event);
+locker.Lock();
 ```
-イベントの発生を待つにはCSingleLockなどのアクセス制御クラスを利用するか, WaitForSingleObject[Ex], WaitForMultiObjects[Ex], WaitMsgForSingleObject, WaitMsgForMultiObjectsなどの待機関数を使用する. 
+イベントの発生を待つにはCSingleLockなどのアクセス制御クラスを利用するか, WaitForSingleObject[Ex], WaitForMultiObjects[Ex], WaitMsgForSingleObject, WaitMsgForMultiObjectsなどの待機関数を使用する.   
+
+### CSingleLockクラス
+```
+CSingleLock locker(CSyncObject* 同期オブジェクトのポインタ,
+                   BOOL 生成時にロックするか = FALSE);
+BOOL 処理結果 = locker.Lock(DWORD タイムアウト時間 = INFINITE);
+```
+
+
