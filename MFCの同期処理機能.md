@@ -30,7 +30,7 @@ CMutex mutex(
 
 ### CCriticalSectionクラス
 ```
-CCriticalSection criticalSection;
+CCriticalSection criticalSection; // 引数なし. CMutex x CSingleLockのような使い方
 ```
 
 ### CEventクラス
