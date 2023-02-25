@@ -48,6 +48,10 @@ locker.Lock();
 CSingleLock locker(CSyncObject* 同期オブジェクトのポインタ,
                    BOOL 生成時にロックするか = FALSE);
 BOOL 処理結果 = locker.Lock(DWORD タイムアウト時間 = INFINITE);
+
+~~~
+
+BOOL 処理結果 = locker.Unlock();
 ```
 
 
