@@ -1,5 +1,5 @@
 ### 参考
-+
++ https://learn.microsoft.com/ja-jp/cpp/mfc/reference/cmultilock-class?view=msvc-170
 
 ### MFCの同期処理
 | 機能(クラス) | 内容 |
@@ -74,4 +74,21 @@ BOOL 処理結果 = locker.Lock(DWORD タイムアウト時間 = INFINITE);
 BOOL 処理結果 = locker.Unlock();
 ```
 
+### CMultiLockクラス
+```
+CMultiLock locker(CSyncObject* ppObjects [],
+                  DWORD dwCount,
+                  BOOL bInitialLock = FALSE);
+
+DWORD Lock(
+    DWORD dwTimeOut = INFINITE,
+    BOOL bWaitForAll = TRUE,
+    DWORD dwWakeMask = 0);
+
+BOOL Unlock();
+
+BOOL Unlock(
+    LONG lCount,
+    LPLONG lPrevCount = NULL);
+```
 
