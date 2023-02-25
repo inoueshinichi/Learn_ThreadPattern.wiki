@@ -18,6 +18,13 @@ CSemaphore semaphore(
                 Long セマフォの最大使用カウント = 1,
                 LPCTSTR セマフォの名前 = NULL,
                 LPSECURITY_ATTRIBUTES セマフォのセキュリティ属性 = NULL);
+
+SingleLock locker(&semaphore);
+locker.Lock();
+
+~~~
+
+locker.Unlock();
 ```
 
 ### CMutexクラス
@@ -26,6 +33,13 @@ CMutex mutex(
              BOOL 生成時にロック状態にするか = FALSE,
              LPCTSTR ミューテックスの名前 = NULL,
              LPSECURITY_ATTRIBUTES ミューテックスのセキュリティ属性 = NULL);
+
+SingleLock locker(&mutex);
+locker.Lock();
+
+~~~
+
+locker.Unlock();
 ```
 
 ### CCriticalSectionクラス
